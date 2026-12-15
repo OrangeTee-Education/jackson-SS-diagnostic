@@ -1,25 +1,18 @@
 import { Link } from "react-router-dom";
 
-interface AppCard {
-  title: string;
-  description: string;
-  path: string;
-  status: "live" | "coming-soon";
-}
+// `path` is a page in this app. `href` is a separate site, so it needs a normal link (full page load).
+type AppCard = { title: string; description: string } & ({ path: string } | { href: string });
 
 const APPS: AppCard[] = [
   {
-    title: "Social Studies Diagnostic",
-    description:
-      "24-question conceptual diagnostic with automatic S/P/M/U evaluation, per-question detail, and cross-administration comparison. Each student's results are private to their own access code.",
-    path: "/social-studies",
-    status: "live",
+    title: "Academic Apps",
+    description: "Learning tools, including the Social Studies Diagnostic and the Correlation Lab.",
+    path: "/academic-apps",
   },
   {
-    title: "Stand-alone Apps",
-    description: "Self-contained interactive apps, such as the Correlation Lab. Each one opens on its own page.",
-    path: "/stand-alone-apps",
-    status: "live",
+    title: "Call Schedule",
+    description: "Department call calendar. Request call days, no-call days and vacation. Sign-in required.",
+    href: "https://call.orangeteelabs.com",
   },
 ];
 
@@ -27,25 +20,22 @@ export default function Landing() {
   return (
     <div className="page">
       <header className="page-header">
-        <div>
-          <h1>OrangeTee Labs</h1>
-          <p className="muted">Diagnostic tools.</p>
-        </div>
+        <h1>OrangeTee Labs</h1>
       </header>
 
       <div className="app-grid">
         {APPS.map((app) => (
-          <div key={app.path} className="app-card">
+          <div key={app.title} className="app-card">
             <h2>{app.title}</h2>
             <p className="muted">{app.description}</p>
-            {app.status === "live" ? (
+            {"path" in app ? (
               <Link to={app.path} className="button">
                 Open
               </Link>
             ) : (
-              <span className="button secondary" aria-disabled="true">
-                Coming soon
-              </span>
+              <a href={app.href} className="button">
+                Open
+              </a>
             )}
           </div>
         ))}

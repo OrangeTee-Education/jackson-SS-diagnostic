@@ -78,7 +78,7 @@ tiny (one call per evaluation run) — a few cents at most per diagnostic.
 4. Trigger a redeploy so the functions pick up the new environment variables
    (**Deploys → Trigger deploy**).
 5. Open the site URL. It lands on the OrangeTee Labs landing page; open the
-   Social Studies Diagnostic from there, then either enter an existing
+   Social Studies Diagnostic under **Academic Apps**, then either enter an existing
    student's access code or create a new student.
 
 ## Local development

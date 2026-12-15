@@ -78,8 +78,8 @@ export default function StudentGate() {
     <div className="page">
       <header className="page-header">
         <div>
-          <Link to="/" className="back-link">
-            ← OrangeTee Labs
+          <Link to="/academic-apps" className="back-link">
+            ← Academic Apps
           </Link>
           <h1>Social Studies Diagnostic</h1>
           <p className="muted">Each student's sessions are private to their access code.</p>
